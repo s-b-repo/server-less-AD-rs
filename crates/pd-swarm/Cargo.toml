@@ -8,11 +8,7 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-pd-common.workspace = true
-pd-directory.workspace = true
-pd-policy.workspace = true
 pd-mldsa.workspace = true
-pd-transport.workspace = true
 pd-workers.workspace = true
 serde.workspace = true
 serde_json.workspace = true

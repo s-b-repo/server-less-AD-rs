@@ -13,7 +13,7 @@ use pd_mldsa::{SigningKey, VerificationKey};
 use pd_workers::{BoundedSemaphore, WorkerPool};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
-use sha2::{Digest, Sha256};
+use sha2::Digest;
 use std::collections::BTreeMap;
 use std::sync::Arc;
 

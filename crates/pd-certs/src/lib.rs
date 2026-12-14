@@ -226,7 +226,6 @@ pub fn issue_leaf(peer_id: &str, signing: &SigningKey, not_before: &str, not_aft
 /// Issue an ECDSA P-256 leaf with the same peer-ID SAN. The key comes from a
 /// 32-byte seed for reproducible identities.
 pub fn issue_ecdsa_leaf(peer_id: &str, seed: &[u8], not_before: &str, not_after: &str) -> Result<LeafCertificate, String> {
-    use p256::ecdsa::signature::DigestSigner;
     if seed.len() != 32 {
         return Err("ECDSA seed must be 32 bytes".into());
     }
@@ -356,7 +355,8 @@ pub fn parse_leaf(der: &[u8]) -> Result<ParsedLeaf, String> {
     let Some(algorithm_oid) = algorithm_id.first() else {
         return Err("SubjectPublicKeyInfo algorithm is missing".to_string());
     };
-    let algorithm = if algorithm_id.iter().any(|oid| oid.content == OID_ML_DSA_65[2..].to_vec().as_slice()) {
+    let _ = &algorithm_oid;
+    let algorithm = if algorithm_id.iter().any(|oid| oid.content == &OID_ML_DSA_65[2..]) {
         LeafAlgorithm::MlDsa65
     } else if algorithm_id.iter().any(|oid| oid.content == OID_PRIME256V1[2..].to_vec().as_slice()) {
         LeafAlgorithm::EcdsaP256
@@ -417,7 +417,6 @@ pub fn verify_self_signature(leaf: &ParsedLeaf) -> Result<(), String> {
                 .map_err(|_| "certificate self-signature is invalid".to_string())
         }
         LeafAlgorithm::EcdsaP256 => {
-            use p256::ecdsa::signature::DigestVerifier;
             let verifying = p256::ecdsa::VerifyingKey::from_sec1_bytes(&leaf.public_key)
                 .map_err(|_| "certificate key is not valid P-256".to_string())?;
             let signature = ecdsa_sig_value_from_der(&leaf.signature)

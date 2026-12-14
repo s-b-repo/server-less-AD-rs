@@ -15,5 +15,4 @@ p256.workspace = true
 ed25519-dalek.workspace = true
 elliptic-curve.workspace = true
 pd-mldsa.workspace = true
-thiserror.workspace = true
 getrandom.workspace = true

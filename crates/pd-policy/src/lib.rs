@@ -3,7 +3,7 @@
 //! precedence.
 
 use pd_certs::peer_id;
-use sha2::{Digest, Sha256};
+use sha2::Digest;
 use serde::Deserialize;
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
@@ -116,6 +116,22 @@ impl Policy {
 
     fn validate(&self, now: i64) -> Result<(), String> {
         let document = &self.document;
+        const AD_MESSAGE: &str = "Live AD requires a DC DNS name, scoped LDAP DNs and a signed CA bundle hash.";
+        if let Some(ad) = &document.ad {
+            if ad.host.len() > 253 || !dns_name(&ad.host)
+                || !valid_dn(&ad.bind_dn)
+                || !valid_dn(&ad.people_dn)
+                || !hex_sha256(&ad.ca_sha256)
+            {
+                return Err(AD_MESSAGE.into());
+            }
+            if ad.group_sids.is_empty()
+                || ad.group_sids.len() > 64
+                || !ad.group_sids.iter().all(|(name, sid)| pd_common::identifier(name) && sid_ok(sid))
+            {
+                return Err("Live AD requires a signed alias-to-group SID map.".into());
+            }
+        }
         if !(1..(1 << 62)).contains(&document.revision) {
             return Err("Invalid policy revision.".into());
         }

@@ -10,5 +10,4 @@ repository.workspace = true
 [dependencies]
 hmac.workspace = true
 sha1.workspace = true
-pd-common.workspace = true
 getrandom.workspace = true

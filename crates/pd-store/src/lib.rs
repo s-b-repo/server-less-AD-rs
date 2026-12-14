@@ -3,9 +3,12 @@
 //! atomically with 0600 permissions, plus the AES-256-GCM replica vault that
 //! `swarm.model.Vault` provides.
 
+// The `from_slice` key constructors are deprecated in aes-gcm 0.11
+// without a stable replacement; the deprecation is scoped to this crate.
+#![allow(deprecated)]
+
 use aes_gcm::aead::{Aead, KeyInit, Payload};
 use aes_gcm::{Aes256Gcm, Key, Nonce};
-use hmac::digest::KeyInit as _;
 use hmac::{Hmac, Mac};
 use pd_common::{constant_time_eq, private_write, read_bounded, PdError};
 use serde_json::Value;

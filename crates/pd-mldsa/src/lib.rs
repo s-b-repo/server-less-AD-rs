@@ -3,7 +3,7 @@
 
 use fips204::ml_dsa_65;
 use fips204::traits::{KeyGen, SerDes, Signer, Verifier};
-use sha2::{Digest, Sha256};
+use sha2::Digest;
 use std::fmt;
 
 /// A verifiable ML-DSA-65 signature (3309 bytes for the -65 parameter set).

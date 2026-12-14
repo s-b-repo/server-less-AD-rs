@@ -5,22 +5,17 @@
 //! (burn and verify, then confirm nothing changed) so a wrong pair consumes
 //! both codes for the window, exactly like the Python original.
 
-use hmac::digest::KeyInit;
-use hmac::{Hmac, Mac};
 use pd_common::{constant_time_eq, token_valid, PdError, require};
 use pd_policy::Policy;
 use pd_store::SealedState;
 use pd_totp::{decode_base32, totp, STEP};
 use serde_json::{json, Map, Value};
 use sha2::{Digest, Sha384};
-use std::time::{SystemTime, UNIX_EPOCH};
 
 /// Session lifetime, as `SESSION_SECONDS` in `directory.py`.
 pub const SESSION_SECONDS: i64 = 300;
 /// Enrollment window, as `ENROLL_SECONDS`.
 pub const ENROLL_SECONDS: i64 = 900;
-
-type HmacSha384 = Hmac<Sha384>;
 
 /// The outcome of a sign-in attempt.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -42,10 +37,6 @@ pub trait AdGateway {
 
 /// The clock injected for tests, matching the Python `clock` parameter.
 pub type Clock = fn() -> i64;
-
-fn now_unix() -> i64 {
-    SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs() as i64).unwrap_or_default()
-}
 
 /// What phase one (burn and verify) concluded.
 enum PhaseOne {

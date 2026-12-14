@@ -134,6 +134,8 @@ pub fn tls_dns_name(peer_id: &str) -> String {
 /// rustls' own checker so no handshake signature is ever accepted unverified.
 #[derive(Debug)]
 struct PinVerifier {
+    /// Kept for diagnostics: the peer whose pin this verifier enforces.
+    #[allow(dead_code)]
     peer_id: String,
     tls_fingerprint: String,
     certificate_der: Vec<u8>,
@@ -439,7 +441,7 @@ fn write_all<S: rustls::SideData>(connection: &mut ConnectionCommon<S>, payload:
 
 /// Drive a rustls connection over a blocking socket until the handshake
 /// completes.
-pub fn complete_handshake(connection: &mut (impl ConnectionDriver), stream: &mut TcpStream) -> Result<(), PdError> {
+pub fn complete_handshake(connection: &mut impl ConnectionDriver, stream: &mut TcpStream) -> Result<(), PdError> {
     let deadline = Instant::now() + Duration::from_secs(15);
     while connection.is_handshaking() {
         if Instant::now() >= deadline {
