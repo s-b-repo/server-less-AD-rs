@@ -11,13 +11,13 @@ on:
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
-strategy:
-  fail-fast: false
-  matrix:
-    os: [windows-latest, ubuntu-latest, macos-latest]
 jobs:
   rust:
     name: rust (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
     uses: s-b-repo/ci-automation/.github/workflows/_reuse-ci-rust.yml@main
     with:
       os: ${{ matrix.os }}
