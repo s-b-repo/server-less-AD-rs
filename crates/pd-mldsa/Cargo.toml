@@ -13,4 +13,4 @@ hex.workspace = true
 sha2.workspace = true
 
 [dev-dependencies]
-rand_core = { version = "0.9", features = ["os_rng"] }
+rand_core = { version = "0.10", features = ["os_rng"] }
