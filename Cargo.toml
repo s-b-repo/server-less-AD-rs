@@ -47,7 +47,7 @@ elliptic-curve = "0.13"
 rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std"] }
 aws-lc-rs = "1.20"
 clap = { version = "4", features = ["derive"] }
-getrandom = "0.3"
+getrandom = "0.4"
 
 [profile.release]
 opt-level = 2
