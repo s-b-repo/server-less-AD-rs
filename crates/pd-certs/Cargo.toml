@@ -1,0 +1,19 @@
+[package]
+name = "pd-certs"
+description = "Self-signed ML-DSA-65 X.509 leaf certificates, fingerprints and peer IDs (no external OpenSSL binary)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+base64.workspace = true
+hex.workspace = true
+sha2.workspace = true
+p256.workspace = true
+ed25519-dalek.workspace = true
+elliptic-curve.workspace = true
+pd-mldsa.workspace = true
+thiserror.workspace = true
+getrandom.workspace = true

@@ -1,0 +1,6 @@
+/target
+Cargo.lock
+*.pem
+!crates/**/tests/**
+release.sha256
+release.sha256.sig

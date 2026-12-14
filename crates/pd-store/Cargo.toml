@@ -1,0 +1,19 @@
+[package]
+name = "pd-store"
+description = "HMAC-sealed local state and AES-256-GCM encrypted replicas"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+aes-gcm.workspace = true
+getrandom.workspace = true
+hex.workspace = true
+hmac.workspace = true
+pd-common.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true

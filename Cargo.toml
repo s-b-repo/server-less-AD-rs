@@ -1,0 +1,55 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/pd-common",
+    "crates/pd-mldsa",
+    "crates/pd-certs",
+    "crates/pd-totp",
+    "crates/pd-policy",
+    "crates/pd-store",
+    "crates/pd-directory",
+    "crates/pd-transport",
+    "crates/pd-workers",
+    "crates/pd-swarm",
+    "crates/pd-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "AGPL-3.0"
+repository = "https://github.com/s-b-repo/server-less-AD-rs"
+
+[workspace.dependencies]
+pd-common = { path = "crates/pd-common" }
+pd-mldsa = { path = "crates/pd-mldsa" }
+pd-certs = { path = "crates/pd-certs" }
+pd-totp = { path = "crates/pd-totp" }
+pd-policy = { path = "crates/pd-policy" }
+pd-store = { path = "crates/pd-store" }
+pd-directory = { path = "crates/pd-directory" }
+pd-transport = { path = "crates/pd-transport" }
+pd-workers = { path = "crates/pd-workers" }
+pd-swarm = { path = "crates/pd-swarm" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+hex = "0.4"
+base64 = "0.22"
+hmac = "0.13"
+sha1 = "0.11"
+sha2 = "0.11"
+aes-gcm = "0.11"
+fips204 = "0.5.1"
+p256 = { version = "0.13", features = ["pkcs8"] }
+ed25519-dalek = { version = "2", features = ["pkcs8"] }
+elliptic-curve = "0.13"
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std"] }
+aws-lc-rs = "1.20"
+clap = { version = "4", features = ["derive"] }
+getrandom = "0.3"
+
+[profile.release]
+opt-level = 2

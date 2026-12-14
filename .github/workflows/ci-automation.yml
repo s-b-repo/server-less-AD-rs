@@ -1,0 +1,23 @@
+name: CI
+# Thin caller — the CI logic (fmt + clippy + build + test + coverage) lives in
+# s-b-repo/ci-automation (_reuse-ci-rust.yml), so improvements there apply here
+# automatically. One job per supported platform: the Rust port builds and
+# tests on Windows, Linux and macOS from the same sources.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+strategy:
+  fail-fast: false
+  matrix:
+    os: [windows-latest, ubuntu-latest, macos-latest]
+jobs:
+  rust:
+    name: rust (${{ matrix.os }})
+    uses: s-b-repo/ci-automation/.github/workflows/_reuse-ci-rust.yml@main
+    with:
+      os: ${{ matrix.os }}

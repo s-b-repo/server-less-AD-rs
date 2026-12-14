@@ -1,0 +1,17 @@
+[package]
+name = "pd-mldsa"
+description = "ML-DSA-65 (FIPS 204) signing keys for journal commits and release manifests"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+fips204.workspace = true
+hex.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+rand_core = { version = "0.9", features = ["os_rng"] }

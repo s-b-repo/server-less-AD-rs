@@ -1,0 +1,23 @@
+[package]
+name = "pd-transport"
+description = "Length-bounded JSON frames and mutually pinned TLS 1.3 with X25519MLKEM768 and ML-DSA-65 peer certificates"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+pd-common.workspace = true
+pd-certs.workspace = true
+pd-policy.workspace = true
+pd-mldsa.workspace = true
+rustls.workspace = true
+aws-lc-rs.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+hex.workspace = true
+sha2.workspace = true
+
+[dev-dependencies]
+rustls-webpki = "0.103"

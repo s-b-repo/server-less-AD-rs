@@ -1,0 +1,20 @@
+[package]
+name = "pd-swarm"
+description = "Swarm peer runtime: quorum sign-in spanning three peers, signed journal commits and replicated state over pinned post-quantum TLS"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+pd-common.workspace = true
+pd-directory.workspace = true
+pd-policy.workspace = true
+pd-mldsa.workspace = true
+pd-transport.workspace = true
+pd-workers.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+hex.workspace = true
+sha2.workspace = true

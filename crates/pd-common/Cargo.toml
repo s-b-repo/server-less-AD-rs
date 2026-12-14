@@ -1,0 +1,12 @@
+[package]
+name = "pd-common"
+description = "Shared integrity errors, validation and protected I/O for the Rust private directory port"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde_json.workspace = true
+thiserror.workspace = true
